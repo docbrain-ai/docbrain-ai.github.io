@@ -141,32 +141,6 @@ footer .tagline{ margin:4rem 0 0; padding-bottom:3.5rem; font-family:var(--serif
  </div>
 </section>
 
-<section class="mv" id="roi"><div class="wrap">
-  <div class="sechead narrow"><div class="eye">Return</div><h2>What it's worth, with the arithmetic shown.</h2>
-    <p class="lede">Your numbers, not ours. Where evidence exists we cite it. Where it doesn't, we say so.</p></div>
-  <div class="calc">
-    <div>
-      <div class="fld"><label for="rE">Engineers in scope <b id="lE">250</b></label><input type="range" id="rE" min="10" max="2000" step="10" value="250"></div>
-      <div class="fld"><label for="rC">Fully loaded cost per engineer <b id="lC">$110,000</b></label><input type="range" id="rC" min="40000" max="250000" step="5000" value="110000"></div>
-      <div class="fld"><label for="rM">Minutes a day seeking or re-explaining <b id="lM">50</b></label><input type="range" id="rM" min="10" max="120" step="5" value="50"></div>
-      <div class="fld"><label for="rP">Proportion DocBrain removes <b id="lP">25%</b></label><input type="range" id="rP" min="5" max="60" step="1" value="25"></div>
-      <p class="mv-note">Minutes seeded from Stack Overflow's 2022 developer survey (61% spend 30+ minutes a day searching, 47% the same answering). They sell a competing product, so only raw responses are used. Suggest 20–30% removal for year one — measured in a pilot, not assumed.</p>
-    </div>
-    <div>
-      <div class="cardx"><div class="k">Recovered per year, across the team</div>
-        <div class="big2" id="oTotal">—</div>
-        <div class="facts" style="border-color:var(--rline)">
-          <div class="fact"><div class="k">hours lost / engineer / yr</div><div class="v" id="oHours">—</div></div>
-          <div class="fact"><div class="k">of the working year</div><div class="v" id="oPct">—</div></div>
-          <div class="fact"><div class="k">value / engineer / yr</div><div class="v" id="oPer">—</div></div>
-          <div class="fact"><div class="k">engineer-weeks returned</div><div class="v" id="oWeeks">—</div></div>
-        </div>
-        <p class="mv-note" id="oMath">—</p></div>
-      <p class="mv-note">What this model doesn't know: your actual removal rate. No vendor's does, including those quoting one. Both inputs are hypotheses to test in a pilot.</p>
-    </div>
-  </div>
-</div></section>
-
 <section id="talk">
  <div class="wrap">
   <div class="sechead narrow">
@@ -190,28 +164,6 @@ footer .tagline{ margin:4rem 0 0; padding-bottom:3.5rem; font-family:var(--serif
  <p class="tagline">Decision guardrails for coding agents.</p>
 </div></footer>
 
-<script>
-(() => {
-const $ = (i) => document.getElementById(i);
-const WORKDAYS=230, WORKHOURS=1840;
-const money = (n) => '$' + Math.round(n).toLocaleString();
-function roi(){
-  const E=+$('rE').value, C=+$('rC').value, M=+$('rM').value, P=+$('rP').value/100;
-  $('lE').textContent=E.toLocaleString(); $('lC').textContent=money(C);
-  $('lM').textContent=M; $('lP').textContent=(P*100).toFixed(0)+'%';
-  const hours=M/60*WORKDAYS, pct=hours/WORKHOURS, per=C*pct*P;
-  $('oHours').textContent=hours.toFixed(0)+' h'; $('oPct').textContent=(pct*100).toFixed(1)+'%';
-  $('oPer').textContent=money(per); $('oWeeks').textContent=Math.round(hours*P*E/40).toLocaleString();
-  $('oTotal').textContent=money(per*E);
-  $('oMath').textContent = `${M} min/day × ${WORKDAYS} working days ÷ 60 = ${hours.toFixed(0)} h lost per engineer. `
-    + `${hours.toFixed(0)} ÷ ${WORKHOURS} h working year = ${(pct*100).toFixed(1)}%. `
-    + `${money(C)} × ${(pct*100).toFixed(1)}% × ${(P*100).toFixed(0)}% = ${money(per)} per engineer × ${E.toLocaleString()} = ${money(per*E)}.`;
-}
-['rE','rC','rM','rP'].forEach(id => $(id).addEventListener('input', roi));
-
-roi();
-})();
-</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4074f7691a974835ad9016ddad504efe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
